@@ -1,0 +1,24 @@
+HOS_PDFArtworkExtractor third-party notices
+============================
+
+HOS_PDFArtworkExtractor is the Python utility in this folder and is licensed under the GNU
+Affero General Public License, version 3 or any later version. See
+LICENSE.txt.
+
+This distribution is designed to work with Ghostscript 10.08.0, a separate
+third-party component developed by Artifex Software, Inc. Ghostscript is not
+owned by or authored by HOS_PDFArtworkExtractor. Its license and copyright notice are in:
+
+    licenses/ghostscript/COPYING
+
+Ghostscript source and release information are documented in:
+
+    licenses/ghostscript/SOURCE.txt
+
+When redistributing a bundled Ghostscript executable, keep its license,
+copyright notices, and corresponding-source information with the distribution.
+
+This test version also vendors pypdf 7.2.0, Pillow 11.3.0, and
+typing_extensions 4.9.0 under their own licenses. Their license texts are in:
+
+    licenses/python/

@@ -1,0 +1,33 @@
+Ghostscript corresponding-source information
+=============================================
+
+Component: Ghostscript
+Version: 10.08.0
+License: GNU Affero General Public License, version 3
+Copyright holder: Artifex Software, Inc.
+
+Official Ghostscript licensing page:
+https://ghostscript.com/licensing/
+
+Official Ghostscript release/download page:
+https://ghostscript.com/releases/gsdnld.html
+
+Exact 10.08.0 source archive listed by the official Artifex release:
+https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/tag/gs10080
+
+Direct source archive:
+https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10080/ghostscript-10.08.0.tar.gz
+
+Expected source archive:
+ghostscript-10.08.0.tar.gz
+
+Expected SHA-256:
+caf199e3f233f1290b27d0972d636f66c303355f2353309b7bfddf1edda06b3d
+
+Ghostscript source repository and release information:
+https://github.com/ArtifexSoftware/ghostpdl-downloads/releases
+
+The exact corresponding Ghostscript source for the bundled binary must be
+made available when distributing that binary, in the manner required by the
+AGPL. Do not describe Ghostscript as part of PDFtoIMG or relicense it under
+the PDFtoIMG license.

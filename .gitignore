@@ -1,0 +1,22 @@
+# Generated artwork and temporary render data
+output/*
+!output/.gitkeep
+input/*
+!input/.gitkeep
+
+# Python bytecode and local caches
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Local test and editor files
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.vscode/
+.idea/
+
+# OS metadata
+Thumbs.db
+Desktop.ini

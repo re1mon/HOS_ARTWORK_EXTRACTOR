@@ -1,0 +1,131 @@
+# HOS_PDFArtworkExtractor configuration
+# ====================================
+#
+# Lines beginning with # are comments. Values are read as text, so keep the
+# spelling of true/false and the path separators as shown below.
+#
+# Relative paths are resolved relative to this config/script folder.
+# Absolute Windows paths such as C:/Projects/PDFs are also supported.
+
+
+# ---------------------------------------------------------------------------
+# Folders
+# ---------------------------------------------------------------------------
+
+# Folder containing the source PDF files.
+input_folder=../input
+
+# Folder where PDF-named output folders and manifests are written.
+output_folder=../output
+
+
+# ---------------------------------------------------------------------------
+# Ghostscript and raster quality
+# ---------------------------------------------------------------------------
+
+# Ghostscript console executable used for page counting and PNG rendering.
+# The bundled path works when the ghostscript folder is kept inside script/.
+# For a system installation, replace this with the path to that installation.
+ghostscript_path=ghostscript/bin/gswin64c.exe
+
+# Raster resolution in dots per inch. Higher values create larger, sharper,
+# slower PNGs. Typical values are 150, 300, or 600.
+dpi=150
+
+# Number of PDF pages rendered at the same time. Start with 2 or 4. Higher
+# values use more CPU/RAM and may increase Ghostscript contention.
+workers=2
+
+
+# ---------------------------------------------------------------------------
+# Image-page filtering
+# ---------------------------------------------------------------------------
+
+# Detection mode:
+# all      = keep every PDF page.
+# embedded = keep pages containing embedded raster image objects.
+# visual   = render low-resolution previews and keep artwork-like pages.
+detection_mode=visual
+
+# Default preset used by HOS_PDFArtworkExtractor.bat. Dedicated preset
+# launchers override this without modifying the config file. This makes the
+# normal double-click workflow immediate: no selection menu is shown.
+#
+# photos          = stronger color/filled-region bias.
+# paintings       = balanced color and coverage bias.
+# pencil_charcoal = grayscale artwork with moderate coverage.
+# sketches        = sparse grayscale linework.
+# embedded        = PDF object inspection instead of visual analysis.
+# all             = keep every source page.
+detection_preset=photos
+
+# Legacy switch used when detection_mode=embedded. Keep true for the embedded
+# image mode; visual mode uses the preview settings below instead.
+keep_only_pages_with_images=true
+
+# Ignore tiny embedded image objects that are often masks or PDF artifacts.
+# Set to 0 to keep any embedded image object. A value around 1024 is a useful
+# starting point for scanned artwork and image-heavy books.
+minimum_image_bytes=1024
+
+# Temporary preview resolution used by visual detection. These previews are
+# deleted after classification and are never written to the output folder.
+preview_dpi=36
+
+# Visual detector thresholds. Lower values keep more pages; higher values
+# remove more text-heavy pages but may also remove grayscale line drawings.
+visual_min_ink_ratio=0.10
+visual_min_color_ratio=0.015
+visual_min_artwork_tiles=2
+
+
+# ---------------------------------------------------------------------------
+# PDF discovery
+# ---------------------------------------------------------------------------
+
+# false = scan only input_folder.
+# true  = also scan every subfolder below input_folder.
+recursive=false
+
+# Comma- or semicolon-separated case-insensitive filename patterns to include.
+# Examples: *.pdf or cover*.pdf, invoice_*.pdf
+include_patterns=*.pdf
+
+# Comma- or semicolon-separated case-insensitive filename patterns to exclude.
+# Leave empty to exclude nothing. Example: draft_*, *_old.pdf
+exclude_patterns=
+
+
+# ---------------------------------------------------------------------------
+# Safe rerun behavior
+# ---------------------------------------------------------------------------
+
+# true  = do not render a non-empty PNG that already exists.
+# false = existing files are eligible for rerendering unless another rule
+#         prevents it.
+skip_existing=true
+
+# true = rerender every page even when its PNG already exists.
+# This takes priority over skip_existing.
+overwrite_existing=false
+
+# true = check whether every expected page PNG exists and is non-empty.
+# Missing or empty pages are rendered on the next run.
+detect_incomplete=true
+
+# true = force a complete rerender of every PDF page.
+# This takes priority over skip_existing and overwrite_existing.
+force_rerender=false
+
+
+# ---------------------------------------------------------------------------
+# Output naming and Windows path safety
+# ---------------------------------------------------------------------------
+
+# true  = use a short PDF folder name and page_0001.png filenames.
+# false = repeat the full PDF name in every output filename.
+short_output_names=true
+
+# Maximum length of a PDF output-folder name before a stable hash suffix is
+# added. The full original PDF name and path remain in manifest.json.
+max_output_name_length=64
