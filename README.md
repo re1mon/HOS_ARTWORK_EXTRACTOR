@@ -28,53 +28,7 @@ Parallel rendering is controlled by `workers` in `script/config.txt`. Each
 worker launches one Ghostscript page render, so increase it gradually while
 watching CPU and memory usage.
 
-## Folder layout
-
-```text
-HOS_PDFArtworkExtractor/
-├── HOS_PDFArtworkExtractor.bat
-├── presets/
-│   ├── HOS_Photos.bat
-│   ├── HOS_Paintings.bat
-│   ├── HOS_PencilCharcoal.bat
-│   ├── HOS_Sketches.bat
-│   └── HOS_AllPages.bat
-├── input/
-├── output/
-├── README.md
-├── LICENSE.txt
-├── NOTICE.txt
-├── licenses/
-│   ├── ghostscript/
-│   │   ├── COPYING
-│   │   └── SOURCE.txt
-│   └── python/
-│       ├── pypdf-BSD-3-Clause.txt
-│       └── typing_extensions-License.txt
-└── script/
-    ├── hos_pdf_artwork_extractor.py
-    ├── run_hos_pdf_artwork_extractor.bat
-    ├── config.txt
-    ├── header.txt
-    ├── re1mon.ico
-    ├── vendor/
-    │   ├── pypdf/
-    │   └── typing_extensions/
-    └── ghostscript/
-        ├── bin/
-        ├── lib/
-        └── ...
-```
-
 Put one or more PDFs in `input`. Each PDF gets its own output folder and JSON manifest:
-
-```text
-output/
-└── DocumentName/
-    ├── page_0001.png
-    ├── page_0002.png
-    └── manifest.json
-```
 
 Short output names are enabled by default to avoid Windows path-length
 problems. The manifest retains the original PDF name and source-page mapping.
@@ -93,14 +47,6 @@ preserves the original source-page number. The visual mode is heuristic and
 should be tuned against representative pages.
 
 `-dNOSAFER` is used because Ghostscript must read local PDFs and write local PNGs. Use this tool with trusted PDF files.
-
-## Sharing the repository
-
-Generated files in `input/` and `output/` are ignored by Git. Keep the
-repository contents limited to the utility, its launchers, configuration,
-licenses, and documentation. Before publishing a bundled build, complete
-`RELEASE_CHECKLIST.md`, especially the corresponding-source requirement for
-Ghostscript.
 
 ## Licensing
 
